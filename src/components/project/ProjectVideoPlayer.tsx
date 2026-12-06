@@ -17,7 +17,7 @@ export function ProjectVideoPlayer({ videoUrl, poster, title }: ProjectVideoPlay
   const source = parseVideoUrl(videoUrl);
 
   return (
-    <div className="relative aspect-video w-full overflow-hidden rounded-md bg-surface">
+    <div className="relative aspect-video w-full overflow-hidden rounded-none bg-surface">
       {!playing ? (
         <button
           type="button"

@@ -40,7 +40,7 @@ export function CategoryFilter<T extends string>({
             aria-pressed={isActive}
             onClick={() => onChange(option)}
             className={cn(
-              "shrink-0 transition-colors duration-300",
+            "shrink-0 cursor-pointer transition-colors duration-300",
               variant === "minimal"
                 ? cn(
                     "caps relative flex min-h-11 items-center gap-2",
@@ -55,14 +55,14 @@ export function CategoryFilter<T extends string>({
             )}
           >
             {variant === "minimal" && (
-              <span
-                aria-hidden="true"
-                className={cn(
-                  "size-1 rounded-full bg-primary transition-opacity duration-300",
-                  isActive ? "opacity-100" : "opacity-0",
-                )}
-              />
-            )}
+            <span
+              aria-hidden="true"
+              className={cn(
+                "size-1 rounded-full bg-foreground transition-opacity duration-300",
+                isActive ? "opacity-100" : "opacity-0",
+              )}
+            />
+          )}
             {option}
           </button>
         );

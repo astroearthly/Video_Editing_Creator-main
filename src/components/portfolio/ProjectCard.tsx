@@ -48,7 +48,12 @@ export function ProjectCard({ project, priority = false }: ProjectCardProps) {
           loading={priority ? "eager" : "lazy"}
           fetchPriority={priority ? "high" : "auto"}
           decoding="async"
-          className="h-full w-full object-cover transition-transform duration-[900ms] ease-[var(--ease-cinema)] group-hover:scale-[1.035]"
+          className={cn(
+            "h-full w-full object-cover transition-transform duration-[900ms] ease-[var(--ease-cinema)]",
+            project.slug === "project-other-1"
+              ? "scale-[1.18] group-hover:scale-[1.21]"
+              : "group-hover:scale-[1.035]",
+          )}
         />
         {previewing && project.previewUrl && (
           <video
@@ -71,9 +76,9 @@ export function ProjectCard({ project, priority = false }: ProjectCardProps) {
           <PlayIcon className="group-hover:scale-105" />
         </div>
       </div>
-      <div className="mt-3.5 grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-4">
+      <div className="mt-3.5 flex flex-col items-start">
         <h3 className="caps truncate text-foreground">{project.title}</h3>
-        <span className="caps text-subtle-foreground transition-colors group-hover:text-primary">
+        <span className="caps mt-1 text-[10px] tracking-wider text-subtle-foreground transition-colors group-hover:text-muted-foreground">
           {project.category}
         </span>
       </div>

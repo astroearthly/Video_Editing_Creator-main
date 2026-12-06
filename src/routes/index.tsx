@@ -43,14 +43,14 @@ function HomePage() {
         <PortfolioGrid projects={visibleProjects} animationKey={activeCategory} />
       </section>
 
-      <div className="page-container mt-20 text-center">
+      {/* <div className="page-container mt-20 text-center">
         <Link
           to="/work"
           className="caps inline-flex items-center gap-3 border-b border-border-strong py-2 text-muted-foreground transition-colors hover:border-primary hover:text-foreground"
         >
           See all work <span aria-hidden="true">→</span>
         </Link>
-      </div>
+      </div> */}
     </>
   );
 }

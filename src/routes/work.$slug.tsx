@@ -36,38 +36,31 @@ export const Route = createFileRoute("/work/$slug")({
 function ProjectPage() {
   const { project } = Route.useLoaderData();
   const adjacent = getAdjacentProjects(project.slug);
-  const subline = [project.client, project.director && `dir. ${project.director}`, project.year].filter(Boolean);
+  const subline = [project.title, project.director && `dir. ${project.director}`, project.year].filter(Boolean);
 
   return (
-    <article className="narrow-container pt-8 md:pt-14">
-      <Link
-        to="/work"
-        className="font-mono text-xs text-muted-foreground transition-colors hover:text-foreground"
-      >
-        ← All work
-      </Link>
+    <article className="mx-auto max-w-[1560px] px-4 pt-8 md:px-8 md:pt-2">
 
       <header className="mt-8 md:mt-10">
-        <p className="mono-label text-primary">{project.category}</p>
-        <h1 className="mt-3 text-5xl font-medium leading-[0.95] tracking-tight text-foreground md:text-7xl">
-          {project.title}
-        </h1>
-        {subline.length > 0 && (
-          <p className="mt-4 text-lg text-muted-foreground md:text-xl">{subline.join(" · ")}</p>
-        )}
-      </header>
+      <p className="mono-label text-foreground">{project.category}</p>
+      {subline.length > 0 && (
+        <p className="mt-3 text-lg text-muted-foreground md:text-xl">{subline.join(" · ")}</p>
+      )}
+    </header>
 
-      <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] lg:gap-8">
-        <div>
-          <ProjectVideoPlayer
-            key={project.slug}
-            videoUrl={project.videoUrl}
-            poster={project.thumbnail}
-            title={project.title}
-          />
-        </div>
+      <div className="mt-6 grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,1.85fr)_minmax(0,0.85fr)] lg:gap-10">
+      <div className="w-full self-start">
+        <ProjectVideoPlayer
+          key={project.slug}
+          videoUrl={project.videoUrl}
+          poster={project.thumbnail}
+          title={project.title}
+        />
+      </div>
+      <div className="self-start lg:pl-10 [&>*:first-child]:mt-0">
         <ProjectDetails project={project} />
       </div>
+    </div>
 
       {adjacent && <ProjectPagination previous={adjacent.previous} next={adjacent.next} />}
     </article>

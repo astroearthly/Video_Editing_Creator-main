@@ -22,22 +22,14 @@ export const Route = createFileRoute("/about")({
 
 /* PLACEHOLDER copy — replace with your own words. */
 const intro = [
-  "Write a short introduction here: who you are, the kind of work you cut and the people you like to collaborate with.",
-  "Add a second paragraph about how you work — from first assembly to final grade — and what clients can expect when they bring you a project.",
+  "I'm a video editor with a background in 3D animation and a deep interest in documentary storytelling. Before moving into editing, I built an audience of over 200,000 followers on Instagram and TikTok with astronomy content, which taught me how to make complex subjects engaging and keep viewers watching. I edit documentary-style and commercial content, from short-form brand work to dialogue-driven pieces, with a focus on rhythm, atmosphere, and clear storytelling. I'm building my career in documentary, film, and commercial work. I'm drawn to well-told true stories of any kind, including crime, human portraits, and real-world events, but wildlife and the natural world are my strongest focus. Alongside client work, I develop personal documentary projects, with the long-term goal of directing and producing my own films.",
 ];
 
 function AboutPage() {
   return (
     <div className="narrow-container pt-10 md:pt-16">
-      <header>
-        <h1 className="text-5xl font-bold uppercase leading-none tracking-tight text-foreground md:text-7xl">
-          {siteConfig.name}
-        </h1>
-        <p className="mt-4 text-lg uppercase tracking-[0.12em] text-muted-foreground md:text-xl">{siteConfig.role}</p>
-      </header>
-
-      <div className="mt-14 grid gap-12 md:mt-20 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:gap-16">
-        <FadeIn>
+     <div className="mx-auto max-w-2xl">
+        {/* <FadeIn>
           <div className="aspect-[4/5] overflow-hidden bg-surface">
             <img
               src="/thumbnails/forty-takes.webp"
@@ -47,19 +39,26 @@ function AboutPage() {
               className="h-full w-full object-cover"
             />
           </div>
-        </FadeIn>
+        </FadeIn> */}
 
         <FadeIn delay={100}>
-          <p className="font-serif text-3xl leading-snug text-foreground md:text-[2.6rem]">
-            Every cut is a decision about what the audience <em className="text-primary">feels next.</em>
-          </p>
-          <div className="mt-8 space-y-5 text-lg leading-relaxed text-muted-foreground">
-            {intro.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
+          <div>
+            <h1 className="text-2xl font-bold uppercase tracking-[0.16em] text-foreground md:text-3xl">
+              {siteConfig.name}
+            </h1>
+            <p className="mt-2 text-xs uppercase tracking-[0.2em] text-muted-foreground">
+              {siteConfig.role}
+            </p>
           </div>
+          <div className="mt-8 space-y-5 text-base leading-relaxed text-muted-foreground">
+          {intro.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
 
-          <section aria-labelledby="disciplines" className="mt-12">
+        
+
+      {/*<section aria-labelledby="disciplines" className="mt-12">
             <h2 id="disciplines" className="mono-label text-subtle-foreground">
               Work I edit
             </h2>
@@ -74,24 +73,30 @@ function AboutPage() {
                 </li>
               ))}
             </ul>
-          </section>
+          </section> */}
 
-          <div className="mt-12 flex flex-wrap gap-3">
-            <Link
-              to="/contact"
-              className="inline-flex min-h-11 items-center rounded-md bg-primary px-6 text-primary-foreground transition-opacity hover:opacity-90"
-            >
-              Get in touch →
-            </Link>
-            <Link
-              to="/"
-              className="inline-flex min-h-11 items-center rounded-md border border-border-strong px-6 text-foreground transition-colors hover:border-muted-foreground"
-            >
-              View work
-            </Link>
-          </div>
-        </FadeIn>
-      </div>
+      </FadeIn>
     </div>
-  );
+
+    <FadeIn delay={150}>
+      <div className="mt-20 grid grid-cols-1 items-center justify-items-center gap-12 sm:grid-cols-3 sm:gap-16">
+        <img
+          src="/logos/allan_five_studios_cutout.webp"
+          alt="Allan Five Studios"
+          className="h-20 w-auto max-w-[220px] object-contain grayscale brightness-125 contrast-125 md:h-24"
+        />
+        <img
+          src="/logos/allegiance%20logo.webp"
+          alt="Allegiance Stone Surfaces"
+          className="h-24 w-auto max-w-[240px] object-contain grayscale brightness-150 contrast-125 md:h-28"
+        />
+        <img
+          src="/logos/Parma_logo_white.webp"
+          alt="Parma"
+          className="h-16 w-auto max-w-[240px] object-contain grayscale brightness-125 contrast-125 md:h-20"
+        />
+      </div>
+    </FadeIn>
+  </div>
+);
 }

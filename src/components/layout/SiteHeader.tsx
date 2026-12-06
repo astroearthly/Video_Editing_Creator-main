@@ -12,33 +12,34 @@ export function SiteHeader() {
   return (
     <header className="page-container relative z-40">
       {/* Desktop: links left and right, name centred */}
-      <nav
-        aria-label="Main"
-        className="hidden h-24 grid-cols-[1fr_auto_1fr] items-center md:grid"
+      {/* Desktop: name and role left, links right */}
+    <nav
+      aria-label="Main"
+      className="hidden h-28 items-center justify-between gap-8 md:flex"
+    >
+      <Link
+        to="/"
+        className="flex flex-col gap-1.5 text-left transition-opacity hover:opacity-80"
       >
-        <div className="flex items-center gap-10">
-          <Link to="/" activeOptions={{ exact: true }} className={linkClass}>
-            Work
-          </Link>
-          <Link to="/work" activeOptions={{ exact: true }} className={linkClass}>
-            All work
-          </Link>
-        </div>
-        <Link
-          to="/"
-          className="text-lg uppercase tracking-[0.32em] text-foreground transition-opacity hover:opacity-80"
-        >
+        <span className="text-sm uppercase tracking-[0.26em] text-foreground">
           {siteConfig.name}
+        </span>
+        <span className="text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
+          {siteConfig.role}
+        </span>
+      </Link>
+      <div className="flex items-center gap-10">
+        <Link to="/" activeOptions={{ exact: true }} className={linkClass}>
+          Work
         </Link>
-        <div className="flex items-center justify-end gap-10">
-          <Link to="/about" className={linkClass}>
-            About
-          </Link>
-          <Link to="/contact" className={linkClass}>
-            Contact
-          </Link>
-        </div>
-      </nav>
+        <Link to="/about" className={linkClass}>
+          About
+        </Link>
+        <Link to="/contact" className={linkClass}>
+          Contact
+        </Link>
+      </div>
+    </nav>
 
       {/* Mobile & small tablets */}
       <div className="grid h-16 grid-cols-[minmax(0,1fr)_auto] items-center gap-4 md:hidden">

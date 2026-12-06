@@ -4,7 +4,8 @@ import { useState, type FormEvent } from "react";
 import { siteConfig } from "@/data/site";
 import { SocialIcons } from "@/components/shared/SocialIcons";
 import { FadeIn } from "@/components/shared/FadeIn";
-import { buildMailtoLink } from "@/lib/mailto";
+const WEB3FORMS_ACCESS_KEY = "61b166f3-7d2a-41f6-810c-5674602db841";
+type SubmitStatus = "idle" | "submitting" | "sent" | "error";
 
 const title = `Contact — ${siteConfig.name}`;
 const description = `Get in touch with ${siteConfig.name} about an edit, a commission or a collaboration.`;
@@ -28,27 +29,54 @@ const fieldClass =
 
 function ContactPage() {
   const { contact } = siteConfig;
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState<SubmitStatus>("idle");
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const data = new FormData(event.currentTarget);
+    const form = event.currentTarget;
+    const data = new FormData(form);
     const name = String(data.get("name") ?? "").trim();
     const email = String(data.get("email") ?? "").trim();
     const message = String(data.get("message") ?? "").trim();
     if (!name || !email || !message) return;
-    window.location.href = buildMailtoLink(contact.email, name, email, message);
-    setSent(true);
+
+    setStatus("submitting");
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          name,
+          email,
+          message,
+          subject: `New portfolio message from ${name}`,
+        }),
+      });
+
+      const result = (await response.json()) as { success?: boolean };
+      if (!response.ok || !result.success) {
+        throw new Error("Submission failed");
+      }
+
+      form.reset();
+      setStatus("sent");
+    } catch {
+      setStatus("error");
+    }
   };
 
   return (
     <div className="narrow-container pt-10 md:pt-16">
       <header>
-        <h1 className="text-5xl font-bold uppercase leading-none tracking-tight text-foreground md:text-7xl">
-          {siteConfig.name}
-        </h1>
-        <p className="mt-4 text-lg uppercase tracking-[0.12em] text-muted-foreground md:text-xl">{siteConfig.role}</p>
-      </header>
+      <h1 className="text-2xl font-bold uppercase tracking-[0.16em] text-foreground md:text-3xl">
+        {siteConfig.name}
+      </h1>
+      <p className="mt-2 text-xs uppercase tracking-[0.2em] text-muted-foreground md:text-sm">{siteConfig.role}</p>
+    </header>
 
       <FadeIn className="mt-16 grid gap-14 md:mt-24 md:grid-cols-3 md:gap-10">
         <div className="space-y-12">
@@ -57,18 +85,11 @@ function ContactPage() {
             <div className="mt-4 flex flex-col items-start gap-3">
               <a
                 href={`mailto:${contact.email}`}
-                className="border-b border-border-strong pb-1 text-foreground transition-colors hover:border-primary hover:text-primary"
+                className="cursor-pointer border-b border-border-strong pb-1 text-foreground transition-colors duration-300 ease-out hover:border-muted-foreground hover:text-muted-foreground"
               >
                 {contact.email}
               </a>
-              {contact.phone && (
-                <a
-                  href={`tel:${contact.phone.replace(/\s+/g, "")}`}
-                  className="border-b border-border-strong pb-1 text-foreground transition-colors hover:border-primary hover:text-primary"
-                >
-                  {contact.phone}
-                </a>
-              )}
+
             </div>
           </section>
           <section>
@@ -120,15 +141,26 @@ function ContactPage() {
               className={`${fieldClass} resize-none`}
             />
           </label>
+          <input
+            type="checkbox"
+            name="botcheck"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            className="hidden"
+          />
           <button
             type="submit"
-            className="group inline-flex w-fit items-center gap-2 border-b border-border-strong pb-1 text-foreground transition-colors hover:border-primary hover:text-primary"
+            disabled={status === "submitting"}
+            className="group inline-flex w-fit cursor-pointer items-center gap-2 border-b border-border-strong pb-1 text-foreground transition-colors duration-300 ease-out hover:border-muted-foreground hover:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50"
           >
             <CornerDownRight className="size-4" aria-hidden="true" />
-            Send message
+            {status === "submitting" ? "Sending..." : "Send message"}
           </button>
           <p className="text-xs text-subtle-foreground" aria-live="polite">
-            {sent ? "Your email app should now be open with the message ready to send." : "Opens your email app with the message filled in."}
+            {status === "sent" && "Message sent. I'll get back to you soon."}
+            {status === "error" && "Couldn't send right now. Please try emailing directly."}
+            {(status === "idle" || status === "submitting") && "Sends directly to my inbox."}
           </p>
         </form>
       </FadeIn>
