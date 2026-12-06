@@ -160,7 +160,6 @@ function ContactPage() {
           <p className="text-xs text-subtle-foreground" aria-live="polite">
             {status === "sent" && "Message sent. I'll get back to you soon."}
             {status === "error" && "Couldn't send right now. Please try emailing directly."}
-            {(status === "idle" || status === "submitting") && "Sends directly to my inbox."}
           </p>
         </form>
       </FadeIn>
