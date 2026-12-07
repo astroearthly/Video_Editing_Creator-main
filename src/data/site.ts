@@ -15,7 +15,7 @@ export const siteConfig = {
 
   contact: {
     /** PLACEHOLDER */
-    email: "hello@passalacqua.com",
+    email: "andrea@apassalacqua.com",
     /** PLACEHOLDER — leave empty ("") to hide. */
     phone: "",
     /** PLACEHOLDER — leave empty ("") to hide. */
@@ -26,8 +26,8 @@ export const siteConfig = {
 
   /** PLACEHOLDER — set the URLs you use; leave a URL empty ("") to hide its icon. */
   socials: {
-    instagram: "https://instagram.com/",
-    linkedin: "https://linkedin.com/",
+    instagram: "https://www.instagram.com/astroearthly/",
+    linkedin: "",
     vimeo: "https://vimeo.com/",
     imdb: "",
   },
