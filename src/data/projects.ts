@@ -166,8 +166,24 @@ export const projects: Project[] = [
       { role: " Editing · Sound Design", name: "Andrea Passalacqua" },
     ],
   },
-
-
+  {
+    slug: "project-other-2",
+    title: "Visual Diary",
+    category: "Other",
+    thumbnail: "/thumbnails/020.webp",
+    videoUrl: "https://vimeo.com/1253402171?fl=ip&fe=ec",
+    client: "Personal Project",
+    year: "2025",
+    format: "Other",
+    description: [
+      "Music-driven visual diary capturing everyday moments through rhythmic editing, carefully selected imagery and a focus on atmosphere and visual storytelling.",
+    ],
+    role: "Editor · Sound Design",
+    approach: [],
+    credits: [
+      { role: "Editing · Sound Design", name: "Andrea Passalacqua" },
+    ],
+  },
 ];
 
 export function getProjectBySlug(slug: string): Project | undefined {
