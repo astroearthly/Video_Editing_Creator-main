@@ -32,40 +32,37 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
       aria-label="Menu"
       className="fixed inset-0 z-50 flex flex-col bg-background px-5 animate-in fade-in duration-300 md:hidden"
     >
-      <div className="grid h-16 grid-cols-[minmax(0,1fr)_auto] items-center gap-4">
-        <div className="min-w-0 leading-tight">
-          <p className="truncate text-sm uppercase tracking-[0.28em] text-foreground">{siteConfig.name}</p>
-          <p className="caps text-subtle-foreground">{siteConfig.role}</p>
-        </div>
-        <button type="button" onClick={onClose} className="caps min-h-11 px-1 text-foreground">
-          Close
+            <div className="flex h-16 items-center">
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close menu"
+          className="flex min-h-11 min-w-11 items-center justify-start text-subtle-foreground transition-colors hover:text-foreground"
+        >
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.25" aria-hidden="true">
+            <path d="M3 3l14 14M17 3L3 17" />
+          </svg>
         </button>
       </div>
 
-      <nav aria-label="Mobile" className="mt-16 border-t border-border-strong">
-        <ul>
-          {primaryNav.map((item, index) => (
+            <nav aria-label="Mobile" className="mt-4">
+        <ul className="flex flex-col items-center gap-2">
+          {primaryNav.map((item) => (
             <li key={item.to}>
               <Link
                 to={item.to}
                 onClick={onClose}
                 activeOptions={{ exact: true }}
-                className="group grid grid-cols-[4rem_1fr] items-center border-b border-border py-5 text-subtle-foreground transition-colors hover:text-foreground data-[status=active]:border-border-strong data-[status=active]:text-foreground"
+                className="block px-2 py-3 text-center text-subtle-foreground transition-colors hover:text-foreground data-[status=active]:text-foreground"
               >
-                <span className="font-mono text-xs">{String(index + 1).padStart(2, "0")}.</span>
-                <span className="text-2xl uppercase tracking-[0.12em]">{item.label}</span>
+                <span className="text-base uppercase tracking-[0.12em]">{item.label}</span>
               </Link>
             </li>
           ))}
         </ul>
       </nav>
 
-      <div className="mt-auto flex items-end justify-between pb-6">
-        <span className="text-[22vw] font-light uppercase leading-[0.8] tracking-tight text-foreground">
-          Index
-        </span>
-        <span className="font-mono text-sm text-muted-foreground">{primaryNav.length}</span>
-      </div>
+      
     </div>
   );
 }

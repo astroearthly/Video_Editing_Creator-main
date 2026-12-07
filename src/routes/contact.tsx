@@ -25,7 +25,7 @@ export const Route = createFileRoute("/contact")({
 });
 
 const fieldClass =
-  "w-full border-0 border-b border-border-strong bg-transparent py-3 text-foreground placeholder:text-subtle-foreground transition-colors focus:border-primary focus:outline-none";
+  "w-full border-0 border-b border-border-strong bg-transparent py-3 text-center text-foreground placeholder:text-subtle-foreground transition-colors focus:border-primary focus:outline-none sm:text-left";
 
 function ContactPage() {
   const { contact } = siteConfig;
@@ -71,34 +71,38 @@ function ContactPage() {
 
   return (
     <div className="narrow-container pt-10 md:pt-16">
-      <header>
-      <h1 className="text-2xl font-bold uppercase tracking-[0.16em] text-foreground md:text-3xl">
-        {siteConfig.name}
-      </h1>
-      <p className="mt-2 text-xs uppercase tracking-[0.2em] text-muted-foreground md:text-sm">{siteConfig.role}</p>
-    </header>
+      <header className="text-center sm:text-left">
+        <h1 className="text-2xl font-bold uppercase tracking-[0.16em] text-foreground md:text-3xl">
+          {siteConfig.name}
+        </h1>
+        <p className="mt-2 text-xs uppercase tracking-[0.2em] text-muted-foreground md:text-sm">
+          {siteConfig.role}
+        </p>
+      </header>
 
-      <FadeIn className="mt-16 grid gap-14 md:mt-24 md:grid-cols-3 md:gap-10">
-        <div className="space-y-12">
+      <FadeIn className="mt-12 grid gap-10 text-center sm:mt-16 sm:grid-cols-2 sm:gap-x-10 sm:text-left md:mt-24 md:grid-cols-3">
+        <div className="space-y-10 md:space-y-12">
           <section>
             <h2 className="text-sm text-subtle-foreground">Let's talk</h2>
-            <div className="mt-4 flex flex-col items-start gap-3">
+            <div className="mt-4 flex flex-col items-center gap-3 sm:items-start">
               <a
                 href={`mailto:${contact.email}`}
-                className="cursor-pointer border-b border-border-strong pb-1 text-foreground transition-colors duration-300 ease-out hover:border-muted-foreground hover:text-muted-foreground"
+                className="cursor-pointer break-all border-b border-border-strong pb-1 text-foreground transition-colors duration-300 ease-out hover:border-muted-foreground hover:text-muted-foreground"
               >
                 {contact.email}
               </a>
-
             </div>
           </section>
           <section>
             <h2 className="text-sm text-subtle-foreground">Follow</h2>
-            <SocialIcons includeEmail={false} className="-ml-2.5 mt-3 gap-2" />
+            <SocialIcons
+              includeEmail={false}
+              className="mt-3 justify-center gap-2 sm:-ml-2.5 sm:justify-start"
+            />
           </section>
         </div>
 
-        <div className="space-y-12">
+        <div className="space-y-10 md:space-y-12">
           {contact.location && (
             <section>
               <h2 className="text-sm text-subtle-foreground">Based in</h2>
@@ -113,7 +117,11 @@ function ContactPage() {
           )}
         </div>
 
-        <form onSubmit={handleSubmit} className="flex flex-col gap-6" aria-label="Contact form">
+        <form
+          onSubmit={handleSubmit}
+          className="flex flex-col gap-6 sm:col-start-2 sm:row-span-2 sm:row-start-1 md:col-start-3 md:row-span-1"
+          aria-label="Contact form"
+        >
           <label className="block">
             <span className="sr-only">Name</span>
             <input name="name" required autoComplete="name" placeholder="Name" maxLength={100} className={fieldClass} />
@@ -152,19 +160,19 @@ function ContactPage() {
           <button
             type="submit"
             disabled={status === "submitting"}
-            className="group inline-flex w-fit cursor-pointer items-center gap-2 border-b border-border-strong pb-1 text-foreground transition-colors duration-300 ease-out hover:border-muted-foreground hover:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50"
+            className="group inline-flex w-fit cursor-pointer items-center gap-2 self-center border-b border-border-strong pb-1 text-foreground transition-colors duration-300 ease-out hover:border-muted-foreground hover:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50 sm:self-start"
           >
             <CornerDownRight className="size-4" aria-hidden="true" />
             {status === "submitting" ? "Sending..." : "Send message"}
           </button>
-          <p className="text-xs text-subtle-foreground" aria-live="polite">
+          <p className="text-center text-xs text-subtle-foreground sm:text-left" aria-live="polite">
             {status === "sent" && "Message sent. I'll get back to you soon."}
             {status === "error" && "Couldn't send right now. Please try emailing directly."}
           </p>
         </form>
       </FadeIn>
 
-      <div className="mt-24 flex justify-end">
+      <div className="mt-16 flex justify-center pb-10 sm:justify-end md:mt-24 md:pb-0">
         <SocialIcons />
       </div>
     </div>

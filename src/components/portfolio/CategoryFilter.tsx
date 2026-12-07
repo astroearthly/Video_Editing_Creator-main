@@ -23,36 +23,36 @@ export function CategoryFilter<T extends string>({
 
   return (
     <div
-      role="group"
-      aria-label="Filter projects by category"
-      className={cn(
-        "-mx-5 flex overflow-x-auto px-5 [scrollbar-width:none] md:mx-0 md:px-0 [&::-webkit-scrollbar]:hidden",
-        variant === "minimal" ? "gap-7 md:justify-center md:gap-10" : "gap-2.5",
-        className,
-      )}
-    >
-      {options.map((option) => {
-        const isActive = option === active;
-        return (
-          <button
-            key={option}
-            type="button"
-            aria-pressed={isActive}
-            onClick={() => onChange(option)}
-            className={cn(
-            "shrink-0 cursor-pointer transition-colors duration-300",
-              variant === "minimal"
-                ? cn(
-                    "caps relative flex min-h-11 items-center gap-2",
-                    isActive ? "text-foreground" : "text-subtle-foreground hover:text-muted-foreground",
-                  )
-                : cn(
-                    "mono-label min-h-10 border px-4",
-                    isActive
-                      ? "border-primary bg-primary text-primary-foreground"
-                      : "border-border-strong text-muted-foreground hover:border-muted-foreground hover:text-foreground",
-                  ),
-            )}
+    role="group"
+    aria-label="Filter projects by category"
+    className={cn(
+      "flex flex-wrap items-center",
+      variant === "minimal" ? "gap-x-5 gap-y-1 sm:gap-x-7 md:justify-center md:gap-x-10 md:gap-y-2" : "gap-2.5",
+      className,
+    )}
+  >
+    {options.map((option) => {
+      const isActive = option === active;
+      return (
+        <button
+          key={option}
+          type="button"
+          aria-pressed={isActive}
+          onClick={() => onChange(option)}
+          className={cn(
+            "cursor-pointer transition-colors duration-300",
+            variant === "minimal"
+            ? cn(
+                "caps relative flex min-h-10 items-center gap-1.5 text-[11px] tracking-[0.16em] sm:min-h-11 sm:gap-2 sm:text-xs sm:tracking-[0.2em]",
+                isActive ? "text-foreground" : "text-subtle-foreground hover:text-muted-foreground",
+              )
+            : cn(
+                "mono-label min-h-10 border px-4",
+                isActive
+                  ? "border-primary bg-primary text-primary-foreground"
+                  : "border-border-strong text-muted-foreground hover:border-muted-foreground hover:text-foreground",
+              ),
+        )}
           >
             {variant === "minimal" && (
             <span

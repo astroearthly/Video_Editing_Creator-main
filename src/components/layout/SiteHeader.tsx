@@ -42,19 +42,26 @@ export function SiteHeader() {
     </nav>
 
       {/* Mobile & small tablets */}
-      <div className="grid h-16 grid-cols-[minmax(0,1fr)_auto] items-center gap-4 md:hidden">
-        <Link to="/" className="truncate text-sm uppercase tracking-[0.28em] text-foreground">
-          {siteConfig.name}
+            <div className="grid h-16 grid-cols-[minmax(0,1fr)_auto] items-center gap-4 md:hidden">
+                <Link to="/" className="flex min-w-0 flex-col gap-1 leading-tight">
+          <span className="whitespace-nowrap text-[clamp(11px,3.6vw,14px)] uppercase tracking-[0.28em] text-foreground">
+            {siteConfig.name}
+          </span>
+          <span className="text-[clamp(7px,2.4vw,10px)] uppercase leading-snug tracking-[0.16em] text-muted-foreground">
+            {siteConfig.role}
+          </span>
         </Link>
         <button
-          type="button"
-          onClick={() => setMenuOpen(true)}
-          aria-expanded={menuOpen}
-          aria-controls="mobile-menu"
-          className="caps min-h-11 px-1 text-foreground"
-        >
-          Menu
-        </button>
+        type="button"
+        onClick={() => setMenuOpen(true)}
+        aria-label="Open menu"
+        aria-expanded={menuOpen}
+        aria-controls="mobile-menu"
+        className="flex min-h-11 min-w-11 cursor-pointer flex-col items-end justify-center gap-1.5 px-1 text-foreground transition-opacity hover:opacity-75"
+      >
+        <span className="h-[1.5px] w-6 bg-current" aria-hidden="true" />
+        <span className="h-[1.5px] w-4 bg-current" aria-hidden="true" />
+      </button>
       </div>
 
       <MobileMenu open={menuOpen} onClose={() => setMenuOpen(false)} />
